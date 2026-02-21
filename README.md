@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My E-commerce App
+
+This is a simple e-commerce application boilerplate created using Next.js 14 (App Router), TypeScript, Tailwind CSS, and Zustand for state management. It fetches product data from [fakestoreapi.com](https://fakestoreapi.com/).
+
+## Project Structure
+
+- `src/app`: Contains the main application routes and layout, including routes demonstrating different rendering techniques.
+    - `/`: Home page.
+    - `/products`: Displays a list of all products (Static Site Generation - SSG).
+    - `/products/[id]`: Displays details for a specific product (Server-Side Rendering - SSR).
+    - `/search`: A product search page (Client-Side Rendering - CSR).
+- `src/components`: Reusable React components (e.g., `ProductCard`, `CartIndicator`).
+- `src/lib`: Utility functions and API integrations (e.g., `fakestoreApi.ts`).
+- `src/store`: Zustand stores for global state management (e.g., `cartStore.ts`).
+
+## Features
+
+-   **Different Rendering Techniques**: Demonstrates SSG (`/products`), SSR (`/products/[id]`), and CSR (`/search`).
+-   **Shopping Cart (Zustand)**: Integrated Zustand for client-side cart management.
+    -   "Add to Cart" button on product cards.
+    -   Cart item count displayed in the navigation bar.
+-   **Loading Indicators**:
+    -   SSR Product Details page (`/products/[id]`) shows a spinning loader while data fetches.
+    -   CSR Search page (`/search`) shows "Loading products..." during client-side fetching.
 
 ## Getting Started
 
-First, run the development server:
+Follow these steps to set up and run the project locally:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1.  **Navigate to the project directory:**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    ```bash
+    cd my-ecommerce-app
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2.  **Install dependencies:**
+    (This step was already performed during project creation, but can be re-run if needed)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    ```bash
+    npm install
+    ```
 
-## Learn More
+3.  **Run the development server:**
 
-To learn more about Next.js, take a look at the following resources:
+    ```bash
+    npm run dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Next Steps
 
-## Deploy on Vercel
+You can now expand on this boilerplate to add more features such as:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   Implement a dedicated cart page to view and manage cart items.
+-   Add functionality to increase/decrease item quantities in the cart.
+-   Implement a checkout process.
+-   Refine UI/UX with more advanced Tailwind CSS.
+-   User authentication.
